@@ -37,7 +37,20 @@
   function url(path) {
     if (path == null || path === "") return path;
     if (/^(https?:|mailto:|tel:|data:|blob:|#|\/\/)/i.test(path)) return path;
-    if (path.charAt(0) === "/") return base + path;
+    if (path.charAt(0) === "/") {
+      /* Idempotent: avoid /Travel-Agency-Demo/Travel-Agency-Demo/... when
+         rewriteUrls (or callers) apply TA.url more than once. */
+      if (
+        base &&
+        (path === base ||
+          path.indexOf(base + "/") === 0 ||
+          path.indexOf(base + "?") === 0 ||
+          path.indexOf(base + "#") === 0)
+      ) {
+        return path;
+      }
+      return base + path;
+    }
     return path;
   }
 

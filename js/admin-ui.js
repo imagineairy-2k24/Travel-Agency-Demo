@@ -57,10 +57,14 @@
     if (!root || !root.querySelectorAll) return;
     qsa("[href^='/'], [src^='/']", root).forEach(function (el) {
       if (el.hasAttribute("href")) {
-        el.setAttribute("href", siteUrl(el.getAttribute("href")));
+        var href = el.getAttribute("href");
+        var nextHref = siteUrl(href);
+        if (nextHref !== href) el.setAttribute("href", nextHref);
       }
       if (el.hasAttribute("src")) {
-        el.setAttribute("src", siteUrl(el.getAttribute("src")));
+        var src = el.getAttribute("src");
+        var nextSrc = siteUrl(src);
+        if (nextSrc !== src) el.setAttribute("src", nextSrc);
       }
     });
   }
