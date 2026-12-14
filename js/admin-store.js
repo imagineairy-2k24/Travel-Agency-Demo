@@ -658,13 +658,49 @@
     if (!Array.isArray(overlay.appended)) overlay.appended = [];
     if (!overlay.statusById) overlay.statusById = {};
 
+    /* Demo: prefer trip PDF package rates/terms when present so Quote ↔ PDF stay aligned. */
+    var pdfRates = trip.pdfRates || null;
+    var pdfTerms = trip.pdfTerms || null;
+    var seededLineItems = null;
+    var seededAmount = null;
+    var seededCurrency = "INR";
+    if (pdfRates && Array.isArray(pdfRates.lineItems) && pdfRates.lineItems.length) {
+      seededLineItems = pdfRates.lineItems.map(function (li) {
+        return {
+          description: li.description || "",
+          amount: Number(li.amount || 0)
+        };
+      });
+      seededAmount =
+        pdfRates.total != null && pdfRates.total !== ""
+          ? Number(pdfRates.total)
+          : seededLineItems.reduce(function (sum, li) {
+              return sum + Number(li.amount || 0);
+            }, 0);
+      if (pdfRates.currency) seededCurrency = pdfRates.currency;
+    }
+
     var amount =
-      overrides && overrides.amount != null ? Number(overrides.amount) : 75000;
+      overrides && overrides.amount != null
+        ? Number(overrides.amount)
+        : seededAmount != null
+          ? seededAmount
+          : 75000;
     var lineItems =
-      (overrides && overrides.lineItems) || [
+      (overrides && overrides.lineItems) ||
+      seededLineItems || [
         { description: "Illustrative package block", amount: Math.round(amount * 0.7) },
         { description: "Transfers & planning (demo)", amount: Math.round(amount * 0.3) }
       ];
+
+    var defaultInclusions =
+      pdfTerms && Array.isArray(pdfTerms.costIncludes) && pdfTerms.costIncludes.length
+        ? pdfTerms.costIncludes.slice()
+        : ["Accommodation as discussed (illustrative)", "Selected transfers"];
+    var defaultExclusions =
+      pdfTerms && Array.isArray(pdfTerms.costExcludes) && pdfTerms.costExcludes.length
+        ? pdfTerms.costExcludes.slice()
+        : ["Flights", "Personal expenses", "Anything not listed"];
 
     var quote = {
       id: "quote-" + Date.now(),
@@ -683,23 +719,15 @@
             ? trip.travelDates.start
             : "dates TBC"),
       amount: amount,
-      currency: "INR",
+      currency:
+        (overrides && overrides.currency) || seededCurrency || "INR",
       status: (overrides && overrides.status) || "Draft",
       date:
         (overrides && overrides.date) ||
         new Date().toISOString().slice(0, 10),
       lineItems: lineItems,
-      inclusions:
-        (overrides && overrides.inclusions) || [
-          "Accommodation as discussed (illustrative)",
-          "Selected transfers"
-        ],
-      exclusions:
-        (overrides && overrides.exclusions) || [
-          "Flights",
-          "Personal expenses",
-          "Anything not listed"
-        ],
+      inclusions: (overrides && overrides.inclusions) || defaultInclusions,
+      exclusions: (overrides && overrides.exclusions) || defaultExclusions,
       demoDisclaimer: "Illustrative demo pricing — not a live quote."
     };
 

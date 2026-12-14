@@ -270,7 +270,7 @@
     "tripLabel": "Sikkim & Darjeeling Hills (10D)",
     "amount": 132000,
     "currency": "INR",
-    "status": "Sent",
+    "status": "Approved",
     "date": "2026-03-05",
     "lineItems": [
       {
@@ -291,17 +291,19 @@
       }
     ],
     "inclusions": [
-      "Hotels as per outline",
+      "Accommodation as outlined (illustrative categories)",
       "Daily breakfast",
-      "Private vehicle for listed days",
-      "Permit assistance (illustrative)"
+      "Private vehicle for listed transfers and sightseeing",
+      "Driver allowances as applicable to the demo package",
+      "Basic permit assistance where typically required for listed day trips"
     ],
     "exclusions": [
-      "Flights / trains",
-      "Meals not listed",
-      "Entrance fees",
-      "Personal expenses"
+      "Flights / trains to Bagdogra or NJP",
+      "Lunches and dinners unless explicitly listed",
+      "Entrance fees, camera fees, and optional activities",
+      "Personal expenses, tips, and travel insurance",
+      "Anything not listed under Cost Includes"
     ],
-    "demoDisclaimer": "Illustrative demo pricing \u2014 not a live quote."
+    "demoDisclaimer": "Illustrative demo pricing \u2014 not a live quote. Aligned with trip PDF package for the sample workflow."
   }
 ]

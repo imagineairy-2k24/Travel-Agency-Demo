@@ -58,5 +58,20 @@
     "status": "Cancelled",
     "itinerarySummary": "Earlier Kashmir dates cancelled; guest rebooked September circuit.",
     "createdAt": "2025-06-15T10:00:00.000Z"
+  },
+  {
+    "id": "book-005",
+    "bookingRef": "BK-2026-033",
+    "quotationId": "quote-007",
+    "tripId": "trip-006",
+    "customerId": "cust-meera",
+    "customerName": "Meera Nair",
+    "destination": "Sikkim & Darjeeling",
+    "travelDates": { "start": "2026-10-05", "end": "2026-10-14" },
+    "travellers": { "adults": 2, "children": 0 },
+    "amount": 132000,
+    "status": "Confirmed",
+    "itinerarySummary": "Day 1: Arrive Bagdogra / NJP — transfer to Gangtok → Day 2: Gangtok city & viewpoints → Day 3: Tsomgo / high-belt excursion → Day 4–5: Lachung / Yumthang → Day 6–7: Pelling → Day 8–9: Darjeeling → Day 10: Departure transfer.",
+    "createdAt": "2026-03-08T12:00:00.000Z"
   }
 ]

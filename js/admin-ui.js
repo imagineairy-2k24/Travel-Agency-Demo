@@ -916,6 +916,31 @@
 
     function paint() {
       trip = Store.getTrip(trip.id);
+      var preferredQuote =
+        typeof Store.getPreferredQuotationForTrip === "function"
+          ? Store.getPreferredQuotationForTrip(trip.id)
+          : null;
+      var linkedBooking = null;
+      var bookingsForTrip = Store.getBookings().filter(function (b) {
+        return b && b.tripId === trip.id;
+      });
+      if (bookingsForTrip.length) {
+        var bookingRank = {
+          Confirmed: 0,
+          Pending: 1,
+          Completed: 2,
+          Cancelled: 3
+        };
+        bookingsForTrip.sort(function (a, b) {
+          var ra = bookingRank[a.status] != null ? bookingRank[a.status] : 9;
+          var rb = bookingRank[b.status] != null ? bookingRank[b.status] : 9;
+          if (ra !== rb) return ra - rb;
+          return String(b.createdAt || b.id || "").localeCompare(
+            String(a.createdAt || a.id || "")
+          );
+        });
+        linkedBooking = bookingsForTrip[0];
+      }
       var days = trip.itinerary || [];
       var daysHtml = days
         .map(function (day) {
@@ -1005,6 +1030,16 @@
         '<a class="btn btn--secondary" id="trip-generate-pdf" href="/admin/trip-itinerary-print.html?tripId=' +
         encodeURIComponent(trip.id) +
         '">Generate PDF Itinerary</a>' +
+        (preferredQuote
+          ? '<a class="btn btn--ghost" href="/admin/quotations.html?id=' +
+            encodeURIComponent(preferredQuote.id) +
+            '">View quotation</a>'
+          : "") +
+        (linkedBooking
+          ? '<a class="btn btn--ghost" href="/admin/bookings.html?id=' +
+            encodeURIComponent(linkedBooking.id) +
+            '">View booking</a>'
+          : "") +
         (trip.enquiryId
           ? '<a class="btn btn--secondary" href="/admin/enquiries.html?id=' +
             encodeURIComponent(trip.enquiryId) +
@@ -1228,6 +1263,11 @@
           encodeURIComponent(quote.tripId) +
           '">Open trip</a>'
         : "") +
+      (quote.tripId
+        ? '<a class="btn btn--secondary" href="/admin/trip-itinerary-print.html?tripId=' +
+          encodeURIComponent(quote.tripId) +
+          '">Generate PDF Itinerary</a>'
+        : "") +
       "</div></section></div>";
 
     qs("#quote-send").addEventListener("click", function () {
@@ -1389,7 +1429,13 @@
       '<select class="form-select" id="booking-status">' +
       options +
       "</select></label>" +
-      '<div class="admin-actions"><button type="button" class="btn btn--primary" id="booking-save">Update status</button></div>' +
+      '<div class="admin-actions"><button type="button" class="btn btn--primary" id="booking-save">Update status</button>' +
+      (booking.tripId
+        ? '<a class="btn btn--secondary" href="/admin/trip-itinerary-print.html?tripId=' +
+          encodeURIComponent(booking.tripId) +
+          '">Generate PDF Itinerary</a>'
+        : "") +
+      "</div>" +
       "</section></div>" +
       reviewPanel;
 

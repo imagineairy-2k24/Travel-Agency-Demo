@@ -511,8 +511,8 @@
       "adults": 2,
       "children": 0
     },
-    "status": "Planning",
-    "notes": "Sample 10-day Sikkim + Darjeeling PDF itinerary demo trip.",
+    "status": "Confirmed",
+    "notes": "Demo workflow sample: enquiry → trip → quotation → booking → PDF itinerary (Sikkim & Darjeeling).",
     "itinerary": [
       {
         "day": 1,

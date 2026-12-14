@@ -197,7 +197,7 @@
     "customerName": "Meera Nair",
     "email": "meera.nair@example.com",
     "phone": "+91 98600 33445",
-    "destination": "Sikkim",
+    "destination": "Sikkim & Darjeeling",
     "destinationSlug": "sikkim",
     "travelDates": {
       "start": "2026-10-05",
@@ -209,7 +209,7 @@
       "children": 0
     },
     "tripType": "Leisure",
-    "status": "Quotation Sent",
+    "status": "Booked",
     "createdAt": "2026-03-01T09:30:00.000Z",
     "requirements": "10-day Sikkim + Darjeeling; Gangtok, North Sikkim day trip, Darjeeling tea hills.",
     "message": "Looking for a scenic hill circuit with private vehicle.",
