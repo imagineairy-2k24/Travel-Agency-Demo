@@ -2051,7 +2051,9 @@
     else if (page === "content") renderContent(root);
     else if (page === "reviews") renderReviews(root);
     else root.innerHTML = '<p class="admin-empty">Unknown admin page.</p>';
-    rewriteUrls(root);
+    /* URL rewrite is handled by the pageRoot MutationObserver after paint.
+       Calling rewriteUrls here as well double-applied TA.url on GitHub Pages
+       (repo prefix duplicated). Do not re-add without an idempotent TA.url. */
   }
 
   function init() {

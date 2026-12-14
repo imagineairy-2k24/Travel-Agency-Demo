@@ -34,20 +34,27 @@
 
   var base = detectBase();
 
+  function hasBasePrefix(path, prefix) {
+    return (
+      path === prefix ||
+      path.indexOf(prefix + "/") === 0 ||
+      path.indexOf(prefix + "?") === 0 ||
+      path.indexOf(prefix + "#") === 0
+    );
+  }
+
   function url(path) {
     if (path == null || path === "") return path;
     if (/^(https?:|mailto:|tel:|data:|blob:|#|\/\/)/i.test(path)) return path;
     if (path.charAt(0) === "/") {
-      /* Idempotent: avoid /Travel-Agency-Demo/Travel-Agency-Demo/... when
-         rewriteUrls (or callers) apply TA.url more than once. */
-      if (
-        base &&
-        (path === base ||
-          path.indexOf(base + "/") === 0 ||
-          path.indexOf(base + "?") === 0 ||
-          path.indexOf(base + "#") === 0)
-      ) {
-        return path;
+      if (base) {
+        /* Collapse accidental duplicated project prefixes from double rewrite. */
+        var doubled = base + base;
+        while (hasBasePrefix(path, doubled)) {
+          path = base + path.slice(base.length);
+        }
+        /* Idempotent: already project-rooted — do not prefix again. */
+        if (hasBasePrefix(path, base)) return path;
       }
       return base + path;
     }
