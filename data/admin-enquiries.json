@@ -12,7 +12,10 @@
       "end": "2026-11-15",
       "flexible": true
     },
-    "travellers": { "adults": 2, "children": 2 },
+    "travellers": {
+      "adults": 2,
+      "children": 2
+    },
     "tripType": "Family",
     "status": "New",
     "createdAt": "2026-03-18T08:12:00.000Z",
@@ -33,7 +36,10 @@
       "end": "2026-12-08",
       "flexible": true
     },
-    "travellers": { "adults": 2, "children": 0 },
+    "travellers": {
+      "adults": 2,
+      "children": 0
+    },
     "tripType": "Honeymoon",
     "status": "Contacted",
     "createdAt": "2026-01-08T11:20:00.000Z",
@@ -54,7 +60,10 @@
       "end": "2026-03-26",
       "flexible": false
     },
-    "travellers": { "adults": 2, "children": 0 },
+    "travellers": {
+      "adults": 2,
+      "children": 0
+    },
     "tripType": "Culture",
     "status": "Planning",
     "createdAt": "2025-12-05T09:40:00.000Z",
@@ -75,7 +84,10 @@
       "end": "2026-04-07",
       "flexible": false
     },
-    "travellers": { "adults": 1, "children": 0 },
+    "travellers": {
+      "adults": 1,
+      "children": 0
+    },
     "tripType": "Solo",
     "status": "Quotation Sent",
     "createdAt": "2026-02-14T10:10:00.000Z",
@@ -96,7 +108,10 @@
       "end": "2026-06-16",
       "flexible": false
     },
-    "travellers": { "adults": 2, "children": 1 },
+    "travellers": {
+      "adults": 2,
+      "children": 1
+    },
     "tripType": "Family",
     "status": "Approved",
     "createdAt": "2026-02-01T13:00:00.000Z",
@@ -117,7 +132,10 @@
       "end": "2026-05-20",
       "flexible": false
     },
-    "travellers": { "adults": 2, "children": 1 },
+    "travellers": {
+      "adults": 2,
+      "children": 1
+    },
     "tripType": "Family",
     "status": "Booked",
     "createdAt": "2026-01-22T16:30:00.000Z",
@@ -138,11 +156,14 @@
       "end": "2025-09-15",
       "flexible": false
     },
-    "travellers": { "adults": 2, "children": 2 },
+    "travellers": {
+      "adults": 2,
+      "children": 2
+    },
     "tripType": "Family",
     "status": "Completed",
     "createdAt": "2025-07-02T08:00:00.000Z",
-    "requirements": "Srinagar–Gulmarg–Pahalgam family circuit.",
+    "requirements": "Srinagar\u2013Gulmarg\u2013Pahalgam family circuit.",
     "message": "Completed Kashmir Family Escape style trip.",
     "source": "Referral"
   },
@@ -159,12 +180,39 @@
       "end": "2027-02-08",
       "flexible": true
     },
-    "travellers": { "adults": 2, "children": 0 },
+    "travellers": {
+      "adults": 2,
+      "children": 0
+    },
     "tripType": "Leisure",
     "status": "New",
     "createdAt": "2026-03-20T07:55:00.000Z",
     "requirements": "City break; gardens and harbour focus.",
     "message": "Exploring Singapore Explorer dates for July.",
+    "source": "Plan Your Trip"
+  },
+  {
+    "id": "enq-009",
+    "customerId": "cust-meera",
+    "customerName": "Meera Nair",
+    "email": "meera.nair@example.com",
+    "phone": "+91 98600 33445",
+    "destination": "Sikkim",
+    "destinationSlug": "sikkim",
+    "travelDates": {
+      "start": "2026-10-05",
+      "end": "2026-10-14",
+      "flexible": false
+    },
+    "travellers": {
+      "adults": 2,
+      "children": 0
+    },
+    "tripType": "Leisure",
+    "status": "Quotation Sent",
+    "createdAt": "2026-03-01T09:30:00.000Z",
+    "requirements": "10-day Sikkim + Darjeeling; Gangtok, North Sikkim day trip, Darjeeling tea hills.",
+    "message": "Looking for a scenic hill circuit with private vehicle.",
     "source": "Plan Your Trip"
   }
 ]

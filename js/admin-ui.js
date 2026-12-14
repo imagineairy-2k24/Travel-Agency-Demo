@@ -735,6 +735,178 @@
 
   /* ---------- Trips ---------- */
 
+  function linesFromList(list) {
+    return Array.isArray(list) ? list.join("\n") : "";
+  }
+
+  function listFromLines(text) {
+    return String(text || "")
+      .split(/\r?\n/)
+      .map(function (s) {
+        return s.trim();
+      })
+      .filter(Boolean);
+  }
+
+  function ratesLinesFromTrip(trip) {
+    var items =
+      trip.pdfRates && Array.isArray(trip.pdfRates.lineItems)
+        ? trip.pdfRates.lineItems
+        : [];
+    return items
+      .map(function (li) {
+        return (li.description || "") + " | " + String(li.amount != null ? li.amount : "");
+      })
+      .join("\n");
+  }
+
+  function parseRatesLines(text) {
+    return listFromLines(text).map(function (line) {
+      var parts = line.split("|");
+      var amountRaw = parts.length > 1 ? parts.pop() : "0";
+      var description = parts.join("|").trim();
+      var amount = Number(String(amountRaw).replace(/[^0-9.-]/g, ""));
+      return {
+        description: description || "Line item",
+        amount: isNaN(amount) ? 0 : amount
+      };
+    });
+  }
+
+  function visualsLinesFromList(list) {
+    if (!Array.isArray(list)) return "";
+    return list
+      .map(function (g) {
+        return (g.src || "") + (g.caption ? " | " + g.caption : "");
+      })
+      .join("\n");
+  }
+
+  function parseVisualLines(text) {
+    return listFromLines(text).map(function (line) {
+      var idx = line.indexOf("|");
+      if (idx === -1) return { src: line.trim(), caption: "" };
+      return {
+        src: line.slice(0, idx).trim(),
+        caption: line.slice(idx + 1).trim()
+      };
+    });
+  }
+
+  function renderTripPdfFieldsPanel(trip) {
+    var pkg = trip.pdfPackage || {};
+    var terms = trip.pdfTerms || {};
+    var visuals = trip.pdfVisuals || {};
+    var rates = trip.pdfRates || {};
+    return (
+      '<section class="admin-panel admin-pdf-fields" id="trip-pdf-fields">' +
+      '<h2 class="admin-panel__title">PDF itinerary fields</h2>' +
+      '<p class="admin-pdf-fields__hint">Optional fields for the print PDF. Rates fall back to the trip quotation when rate lines are empty. Visuals page is omitted when gallery and recognition are empty. No bank / GSTIN fields.</p>' +
+      '<div class="admin-pdf-fields__grid admin-pdf-fields__grid--2">' +
+      '<div><label for="pdf-hotel">Package — hotel</label>' +
+      '<textarea class="form-textarea" id="pdf-hotel" rows="2">' +
+      escapeHtml(pkg.hotel || "") +
+      "</textarea></div>" +
+      '<div><label for="pdf-meals">Package — meals</label>' +
+      '<textarea class="form-textarea" id="pdf-meals" rows="2">' +
+      escapeHtml(pkg.meals || "") +
+      "</textarea></div>" +
+      '<div><label for="pdf-transport">Package — transport</label>' +
+      '<textarea class="form-textarea" id="pdf-transport" rows="2">' +
+      escapeHtml(pkg.transport || "") +
+      "</textarea></div>" +
+      '<div><label for="pdf-rates">Rate lines (description | amount)</label>' +
+      '<textarea class="form-textarea" id="pdf-rates" rows="4" placeholder="Hotels | 72000">' +
+      escapeHtml(ratesLinesFromTrip(trip)) +
+      "</textarea></div>" +
+      '<div><label for="pdf-includes">Cost includes (one per line)</label>' +
+      '<textarea class="form-textarea" id="pdf-includes" rows="4">' +
+      escapeHtml(linesFromList(terms.costIncludes)) +
+      "</textarea></div>" +
+      '<div><label for="pdf-excludes">Cost excludes (one per line)</label>' +
+      '<textarea class="form-textarea" id="pdf-excludes" rows="4">' +
+      escapeHtml(linesFromList(terms.costExcludes)) +
+      "</textarea></div>" +
+      '<div><label for="pdf-cancellation">Cancellation</label>' +
+      '<textarea class="form-textarea" id="pdf-cancellation" rows="3">' +
+      escapeHtml(terms.cancellation || "") +
+      "</textarea></div>" +
+      '<div><label for="pdf-additional">Additional info</label>' +
+      '<textarea class="form-textarea" id="pdf-additional" rows="3">' +
+      escapeHtml(terms.additionalInfo || "") +
+      "</textarea></div>" +
+      '<div><label for="pdf-dos">Do\'s (one per line)</label>' +
+      '<textarea class="form-textarea" id="pdf-dos" rows="3">' +
+      escapeHtml(linesFromList(terms.dos)) +
+      "</textarea></div>" +
+      '<div><label for="pdf-donts">Don\'ts (one per line)</label>' +
+      '<textarea class="form-textarea" id="pdf-donts" rows="3">' +
+      escapeHtml(linesFromList(terms.donts)) +
+      "</textarea></div>" +
+      '<div><label for="pdf-guidelines">Travel guidelines (one per line)</label>' +
+      '<textarea class="form-textarea" id="pdf-guidelines" rows="3">' +
+      escapeHtml(linesFromList(terms.travelGuidelines)) +
+      "</textarea></div>" +
+      '<div><label for="pdf-currency">Rate currency</label>' +
+      '<input class="form-input" id="pdf-currency" value="' +
+      escapeHtml(rates.currency || "INR") +
+      '" /></div>' +
+      '<div><label for="pdf-gallery">Gallery images (src | caption)</label>' +
+      '<textarea class="form-textarea" id="pdf-gallery" rows="4">' +
+      escapeHtml(visualsLinesFromList(visuals.gallery)) +
+      "</textarea></div>" +
+      '<div><label for="pdf-recognition">Recognition images (src | caption)</label>' +
+      '<textarea class="form-textarea" id="pdf-recognition" rows="3">' +
+      escapeHtml(visualsLinesFromList(visuals.recognition)) +
+      "</textarea></div>" +
+      "</div>" +
+      '<div class="admin-actions">' +
+      '<button type="button" class="btn btn--secondary" id="trip-save-pdf">Save PDF fields</button>' +
+      '<a class="btn btn--primary" href="/admin/trip-itinerary-print.html?tripId=' +
+      encodeURIComponent(trip.id) +
+      '">Preview PDF</a>' +
+      "</div></section>"
+    );
+  }
+
+  function bindTripPdfFields(tripId, paint) {
+    var saveBtn = qs("#trip-save-pdf");
+    if (!saveBtn) return;
+    saveBtn.addEventListener("click", function () {
+      var lineItems = parseRatesLines(qs("#pdf-rates").value);
+      var total = lineItems.reduce(function (sum, li) {
+        return sum + Number(li.amount || 0);
+      }, 0);
+      Store.updateTripPdfFields(tripId, {
+        pdfPackage: {
+          hotel: qs("#pdf-hotel").value.trim(),
+          meals: qs("#pdf-meals").value.trim(),
+          transport: qs("#pdf-transport").value.trim()
+        },
+        pdfRates: {
+          currency: qs("#pdf-currency").value.trim() || "INR",
+          lineItems: lineItems,
+          total: total
+        },
+        pdfTerms: {
+          costIncludes: listFromLines(qs("#pdf-includes").value),
+          costExcludes: listFromLines(qs("#pdf-excludes").value),
+          cancellation: qs("#pdf-cancellation").value.trim(),
+          dos: listFromLines(qs("#pdf-dos").value),
+          donts: listFromLines(qs("#pdf-donts").value),
+          travelGuidelines: listFromLines(qs("#pdf-guidelines").value),
+          additionalInfo: qs("#pdf-additional").value.trim()
+        },
+        pdfVisuals: {
+          gallery: parseVisualLines(qs("#pdf-gallery").value),
+          recognition: parseVisualLines(qs("#pdf-recognition").value)
+        }
+      });
+      toast("PDF fields saved (demo localStorage)");
+      paint();
+    });
+  }
+
   function renderTripDetail(root, trip) {
     if (!trip) {
       root.innerHTML =
@@ -830,6 +1002,9 @@
         "</dd></dl>" +
         '<div class="admin-actions" style="margin-top:1rem">' +
         '<button type="button" class="btn btn--primary" id="trip-create-quote">Create Quotation</button>' +
+        '<a class="btn btn--secondary" id="trip-generate-pdf" href="/admin/trip-itinerary-print.html?tripId=' +
+        encodeURIComponent(trip.id) +
+        '">Generate PDF Itinerary</a>' +
         (trip.enquiryId
           ? '<a class="btn btn--secondary" href="/admin/enquiries.html?id=' +
             encodeURIComponent(trip.enquiryId) +
@@ -842,6 +1017,7 @@
         "</textarea>" +
         '<div class="admin-actions"><button type="button" class="btn btn--secondary" id="trip-save-notes">Save notes</button></div></section>' +
         "</div>" +
+        renderTripPdfFieldsPanel(trip) +
         '<section class="admin-panel"><div class="admin-page-header" style="margin-bottom:1rem"><h2 class="admin-panel__title" style="margin:0">Itinerary</h2>' +
         '<button type="button" class="btn btn--secondary" id="trip-add-day">Add day</button></div>' +
         (daysHtml || '<p class="admin-muted">No days yet — add a day to begin.</p>') +
@@ -852,6 +1028,7 @@
         toast("Notes saved");
         paint();
       });
+      bindTripPdfFields(trip.id, paint);
       qs("#trip-add-day").addEventListener("click", function () {
         var title = window.prompt("Day title", "New day");
         if (title == null) return;

@@ -6,10 +6,16 @@
     "customerName": "Rahul Sharma",
     "destination": "Kerala",
     "destinationSlug": "kerala",
-    "travelDates": { "start": "2026-11-12", "end": "2026-11-16" },
-    "travellers": { "adults": 2, "children": 1 },
+    "travelDates": {
+      "start": "2026-11-12",
+      "end": "2026-11-16"
+    },
+    "travellers": {
+      "adults": 2,
+      "children": 1
+    },
     "status": "Confirmed",
-    "notes": "Family backwaters circuit — quote approved; awaiting final hotel names.",
+    "notes": "Family backwaters circuit \u2014 quote approved; awaiting final hotel names.",
     "itinerary": [
       {
         "day": 1,
@@ -64,7 +70,7 @@
             "id": "act-krl-3b",
             "title": "Hotel leisure",
             "time": "Afternoon",
-            "description": "Pool or rest time — flexible for weather."
+            "description": "Pool or rest time \u2014 flexible for weather."
           }
         ]
       },
@@ -109,8 +115,14 @@
     "customerName": "Amit Roy",
     "destination": "Thailand",
     "destinationSlug": "thailand",
-    "travelDates": { "start": "2026-12-05", "end": "2026-12-10" },
-    "travellers": { "adults": 2, "children": 1 },
+    "travelDates": {
+      "start": "2026-12-05",
+      "end": "2026-12-10"
+    },
+    "travellers": {
+      "adults": 2,
+      "children": 1
+    },
     "status": "Upcoming",
     "notes": "Booked Thailand Highlights-style circuit; flights guest-arranged.",
     "itinerary": [
@@ -219,10 +231,16 @@
     "customerName": "Amit Roy",
     "destination": "Kashmir",
     "destinationSlug": "kashmir",
-    "travelDates": { "start": "2025-09-10", "end": "2025-09-15" },
-    "travellers": { "adults": 2, "children": 2 },
+    "travelDates": {
+      "start": "2025-09-10",
+      "end": "2025-09-15"
+    },
+    "travellers": {
+      "adults": 2,
+      "children": 2
+    },
     "status": "Completed",
-    "notes": "Past guest trip — positive review received.",
+    "notes": "Past guest trip \u2014 positive review received.",
     "itinerary": [
       {
         "day": 1,
@@ -329,10 +347,16 @@
     "customerName": "Arjun Mehta",
     "destination": "Dubai",
     "destinationSlug": "dubai",
-    "travelDates": { "start": "2027-01-10", "end": "2027-01-14" },
-    "travellers": { "adults": 1, "children": 0 },
+    "travelDates": {
+      "start": "2027-01-10",
+      "end": "2027-01-14"
+    },
+    "travellers": {
+      "adults": 1,
+      "children": 0
+    },
     "status": "Planning",
-    "notes": "Quotation sent — awaiting guest confirmation.",
+    "notes": "Quotation sent \u2014 awaiting guest confirmation.",
     "itinerary": [
       {
         "day": 1,
@@ -414,10 +438,16 @@
     "customerName": "Sneha Kapoor",
     "destination": "Rajasthan",
     "destinationSlug": "rajasthan",
-    "travelDates": { "start": "2026-11-20", "end": "2026-11-26" },
-    "travellers": { "adults": 2, "children": 0 },
+    "travelDates": {
+      "start": "2026-11-20",
+      "end": "2026-11-26"
+    },
+    "travellers": {
+      "adults": 2,
+      "children": 0
+    },
     "status": "Planning",
-    "notes": "Heritage itinerary draft — quote still in draft.",
+    "notes": "Heritage itinerary draft \u2014 quote still in draft.",
     "itinerary": [
       {
         "day": 1,
@@ -465,5 +495,306 @@
         ]
       }
     ]
+  },
+  {
+    "id": "trip-006",
+    "enquiryId": "enq-009",
+    "customerId": "cust-meera",
+    "customerName": "Meera Nair",
+    "destination": "Sikkim & Darjeeling",
+    "destinationSlug": "sikkim",
+    "travelDates": {
+      "start": "2026-10-05",
+      "end": "2026-10-14"
+    },
+    "travellers": {
+      "adults": 2,
+      "children": 0
+    },
+    "status": "Planning",
+    "notes": "Sample 10-day Sikkim + Darjeeling PDF itinerary demo trip.",
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Arrive Bagdogra / NJP \u2014 transfer to Gangtok",
+        "notes": "Scenic hill drive; evening at leisure.",
+        "activities": [
+          {
+            "id": "act-sk-1a",
+            "title": "Arrival meet & assist",
+            "time": "Morning",
+            "description": "Meet at Bagdogra Airport or NJP railway station."
+          },
+          {
+            "id": "act-sk-1b",
+            "title": "Transfer to Gangtok",
+            "time": "Afternoon",
+            "description": "Private vehicle transfer to Gangtok hotel; check-in and rest."
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "title": "Gangtok city & viewpoints",
+        "notes": "Modest dress for monastery visits.",
+        "activities": [
+          {
+            "id": "act-sk-2a",
+            "title": "MG Marg & local markets",
+            "time": "Morning",
+            "description": "Orient around the pedestrian hub and craft stalls."
+          },
+          {
+            "id": "act-sk-2b",
+            "title": "Viewpoint & monastery circuit",
+            "time": "Afternoon",
+            "description": "Selected Gangtok viewpoints and a nearby monastery stop."
+          }
+        ]
+      },
+      {
+        "day": 3,
+        "title": "Excursion toward Tsomgo / Baba Mandir belt",
+        "notes": "Altitude day \u2014 light pacing; permits as applicable (demo).",
+        "activities": [
+          {
+            "id": "act-sk-3a",
+            "title": "High-lake excursion",
+            "time": "Full day",
+            "description": "Illustrative day trip toward the Tsomgo lake belt with photo stops; return Gangtok."
+          }
+        ]
+      },
+      {
+        "day": 4,
+        "title": "Transfer to North Sikkim approach (Lachung)",
+        "notes": "Long scenic drive; overnight Lachung area.",
+        "activities": [
+          {
+            "id": "act-sk-4a",
+            "title": "Gangtok to Lachung",
+            "time": "Morning",
+            "description": "Drive via waterfalls and valley viewpoints."
+          },
+          {
+            "id": "act-sk-4b",
+            "title": "Evening at Lachung",
+            "time": "Evening",
+            "description": "Hotel check-in; early rest for next day's outing."
+          }
+        ]
+      },
+      {
+        "day": 5,
+        "title": "Yumthang / valley views \u2014 return Gangtok",
+        "notes": "Weather-dependent valley sightseeing.",
+        "activities": [
+          {
+            "id": "act-sk-5a",
+            "title": "Valley sightseeing",
+            "time": "Morning",
+            "description": "Illustrative Yumthang / valley viewpoint circuit."
+          },
+          {
+            "id": "act-sk-5b",
+            "title": "Return toward Gangtok",
+            "time": "Afternoon",
+            "description": "Drive back to Gangtok for overnight."
+          }
+        ]
+      },
+      {
+        "day": 6,
+        "title": "Gangtok leisure \u2014 transfer to Pelling",
+        "notes": "West Sikkim approach.",
+        "activities": [
+          {
+            "id": "act-sk-6a",
+            "title": "Morning free / local cafe time",
+            "time": "Morning",
+            "description": "Optional short stroll; packing for west transfer."
+          },
+          {
+            "id": "act-sk-6b",
+            "title": "Transfer to Pelling",
+            "time": "Afternoon",
+            "description": "Scenic road transfer; check-in at Pelling hotel."
+          }
+        ]
+      },
+      {
+        "day": 7,
+        "title": "Pelling viewpoints & monasteries",
+        "notes": "Kanchenjunga views weather-permitting.",
+        "activities": [
+          {
+            "id": "act-sk-7a",
+            "title": "Sky-walk / viewpoint stops",
+            "time": "Morning",
+            "description": "Selected Pelling viewpoint circuit (illustrative)."
+          },
+          {
+            "id": "act-sk-7b",
+            "title": "Monastery visit",
+            "time": "Afternoon",
+            "description": "Pemayangtse or similar monastery precinct stop."
+          }
+        ]
+      },
+      {
+        "day": 8,
+        "title": "Pelling to Darjeeling",
+        "notes": "Cross into Darjeeling hills.",
+        "activities": [
+          {
+            "id": "act-sk-8a",
+            "title": "Transfer to Darjeeling",
+            "time": "Morning",
+            "description": "Private vehicle transfer with short tea-garden photo stop if timing allows."
+          },
+          {
+            "id": "act-sk-8b",
+            "title": "Mall Road evening",
+            "time": "Evening",
+            "description": "Check-in; optional stroll on Mall Road."
+          }
+        ]
+      },
+      {
+        "day": 9,
+        "title": "Darjeeling sunrise & town circuit",
+        "notes": "Early start for sunrise viewpoint.",
+        "activities": [
+          {
+            "id": "act-sk-9a",
+            "title": "Tiger Hill sunrise (illustrative)",
+            "time": "Early morning",
+            "description": "Pre-dawn drive for sunrise views (weather dependent)."
+          },
+          {
+            "id": "act-sk-9b",
+            "title": "Tea estate & town sights",
+            "time": "Morning",
+            "description": "Tea garden visit, Batasia / Ghoom-style stops as time allows."
+          },
+          {
+            "id": "act-sk-9c",
+            "title": "Leisure afternoon",
+            "time": "Afternoon",
+            "description": "Cafe time or rest; shopping on Mall Road."
+          }
+        ]
+      },
+      {
+        "day": 10,
+        "title": "Departure transfer to Bagdogra / NJP",
+        "notes": "Checkout timing tied to flight or train.",
+        "activities": [
+          {
+            "id": "act-sk-10a",
+            "title": "Checkout & departure transfer",
+            "time": "Morning",
+            "description": "Hotel checkout and transfer to Bagdogra Airport or NJP railway station."
+          }
+        ]
+      }
+    ],
+    "pdfPackage": {
+      "hotel": "Illustrative mid-range hotels in Gangtok (4N), Lachung (1N), Pelling (2N), and Darjeeling (2N) \u2014 twin sharing.",
+      "meals": "Daily breakfast at hotels; remaining meals on own unless noted for a specific day experience.",
+      "transport": "Private Innova / similar for all listed road transfers and sightseeing days (demo vehicle category)."
+    },
+    "pdfRates": {
+      "currency": "INR",
+      "lineItems": [
+        {
+          "description": "Hotels twin sharing \u2014 9 nights illustrative",
+          "amount": 72000
+        },
+        {
+          "description": "Private vehicle & driver \u2014 10-day circuit",
+          "amount": 38000
+        },
+        {
+          "description": "Permits & high-belt excursion handling (demo)",
+          "amount": 12000
+        },
+        {
+          "description": "Planning & on-trip coordination (demo)",
+          "amount": 10000
+        }
+      ],
+      "total": 132000
+    },
+    "pdfTerms": {
+      "costIncludes": [
+        "Accommodation as outlined (illustrative categories)",
+        "Daily breakfast",
+        "Private vehicle for listed transfers and sightseeing",
+        "Driver allowances as applicable to the demo package",
+        "Basic permit assistance where typically required for listed day trips"
+      ],
+      "costExcludes": [
+        "Flights / trains to Bagdogra or NJP",
+        "Lunches and dinners unless explicitly listed",
+        "Entrance fees, camera fees, and optional activities",
+        "Personal expenses, tips, and travel insurance",
+        "Anything not listed under Cost Includes"
+      ],
+      "cancellation": "Illustrative demo policy: cancellations more than 30 days before travel \u2014 90% refund of land package; 15\u201330 days \u2014 50%; within 15 days \u2014 non-refundable. Final production terms would be confirmed in writing. This is not a live booking contract.",
+      "dos": [
+        "Carry valid government ID for all travellers",
+        "Pack layers \u2014 hill weather changes quickly",
+        "Follow driver guidance on steep / winding roads",
+        "Respect monastery dress codes and photography rules"
+      ],
+      "donts": [
+        "Do not litter at viewpoints or lake belts",
+        "Avoid overexertion on high-altitude days",
+        "Do not expect last-minute room upgrades as guaranteed",
+        "Do not share permit documents publicly"
+      ],
+      "travelGuidelines": [
+        "Road timings are approximate and weather-dependent",
+        "North Sikkim / high-belt access may change with local advisories",
+        "Keep copies of IDs and hotel vouchers handy",
+        "Confirm departure transfer timing the evening before Day 10"
+      ],
+      "additionalInfo": "Demo quotation only \u2014 prices and hotels are illustrative. Contact hello@travelagency.example for conceptual follow-up. No bank, GSTIN, or payment details are included in this sample PDF."
+    },
+    "pdfVisuals": {
+      "gallery": [
+        {
+          "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=900&q=80",
+          "caption": "Himalayan peaks above the clouds \u2014 Sikkim"
+        },
+        {
+          "src": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=900&q=80",
+          "caption": "Mountain ridgelines along the circuit"
+        },
+        {
+          "src": "assets/images/principles-travel.jpg",
+          "caption": "On-road travel atmosphere (demo asset)"
+        },
+        {
+          "src": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80",
+          "caption": "Night skies over the hills"
+        },
+        {
+          "src": "assets/images/story-traveller-featured.jpg",
+          "caption": "Guest journey mood (demo asset)"
+        },
+        {
+          "src": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80",
+          "caption": "Alpine lake and valley light"
+        }
+      ],
+      "recognition": [
+        {
+          "src": "assets/images/principles-travel.jpg",
+          "caption": "Travel Agency \u2014 illustrative recognition placeholder"
+        }
+      ]
+    }
   }
 ]

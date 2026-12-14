@@ -610,6 +610,48 @@
     return findById(mergeQuotations(), id);
   }
 
+  /**
+   * Quotations linked to a trip (seed + overlay).
+   */
+  function getQuotationsForTrip(tripId) {
+    if (!tripId) return [];
+    return getQuotations().filter(function (q) {
+      return q && q.tripId === tripId;
+    });
+  }
+
+  /**
+   * Prefer Approved → Sent → Draft → other; then newest by date / id.
+   * Used by PDF itinerary rate fallback (hybrid C).
+   */
+  function getPreferredQuotationForTrip(tripId) {
+    var list = getQuotationsForTrip(tripId);
+    if (!list.length) return null;
+    var rank = { Approved: 0, Sent: 1, Draft: 2, Declined: 3 };
+    list.sort(function (a, b) {
+      var ra = rank[a.status] != null ? rank[a.status] : 9;
+      var rb = rank[b.status] != null ? rank[b.status] : 9;
+      if (ra !== rb) return ra - rb;
+      return String(b.date || b.id || "").localeCompare(String(a.date || a.id || ""));
+    });
+    return clone(list[0]);
+  }
+
+  /**
+   * Merge optional PDF itinerary fields onto a trip and persist via trip overlay.
+   * Accepts: pdfPackage, pdfRates, pdfTerms, pdfVisuals (any subset).
+   */
+  function updateTripPdfFields(tripId, fields) {
+    var trip = requireTrip(tripId);
+    var incoming = fields && typeof fields === "object" ? fields : {};
+    ["pdfPackage", "pdfRates", "pdfTerms", "pdfVisuals"].forEach(function (key) {
+      if (Object.prototype.hasOwnProperty.call(incoming, key)) {
+        trip[key] = incoming[key];
+      }
+    });
+    return persistTrip(trip);
+  }
+
   function createQuotationFromTrip(tripId, overrides) {
     var trip = requireTrip(tripId);
     var overlay = readStore(KEYS.quotations, emptyQuoteOverlay());
@@ -1020,6 +1062,9 @@
 
     getQuotations: getQuotations,
     getQuotation: getQuotation,
+    getQuotationsForTrip: getQuotationsForTrip,
+    getPreferredQuotationForTrip: getPreferredQuotationForTrip,
+    updateTripPdfFields: updateTripPdfFields,
     createQuotationFromTrip: createQuotationFromTrip,
     setQuotationStatus: setQuotationStatus,
 

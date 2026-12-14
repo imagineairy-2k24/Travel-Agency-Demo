@@ -665,6 +665,41 @@ body.admin-body {
   }
 }
 
+/* Minimal PDF itinerary field editor on trip detail */
+.admin-pdf-fields {
+  margin-top: var(--space-4);
+}
+
+.admin-pdf-fields__grid {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.admin-pdf-fields label {
+  display: block;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.admin-pdf-fields .form-input,
+.admin-pdf-fields .form-textarea {
+  width: 100%;
+}
+
+.admin-pdf-fields__hint {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 900px) {
+  .admin-pdf-fields__grid--2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .admin-sidebar,
   .admin-toast {

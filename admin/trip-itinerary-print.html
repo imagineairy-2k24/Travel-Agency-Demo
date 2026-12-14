@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script>
+      /* Site base for GitHub Pages project path /Travel-Agency-Demo/ (no-op at domain root) */
+      (function () {
+        var base = "/";
+        var repo = "Travel-Agency-Demo";
+        var path = location.pathname || "/";
+        if (path === "/" + repo || path.indexOf("/" + repo + "/") === 0) {
+          base = "/" + repo + "/";
+        } else if (/\.github\.io$/i.test(location.hostname)) {
+          var seg = path.split("/").filter(Boolean)[0];
+          if (seg) base = "/" + seg + "/";
+        }
+        document.write('<base href="' + base + '">');
+      })();
+    </script>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PDF Itinerary Preview — Admin Demo</title>
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/admin-print.css" />
+  </head>
+  <body class="print-shell">
+    <div class="print-toolbar print-no-print" id="print-toolbar" hidden>
+      <div>
+        <strong>PDF itinerary preview</strong>
+        <span class="print-muted"> — same layout used for Download / Print</span>
+      </div>
+      <div class="print-toolbar__actions">
+        <a class="btn btn--ghost" id="print-back" href="/admin/trips.html">← Back to trip</a>
+        <button type="button" class="btn btn--primary" id="print-download">
+          Download / Print PDF
+        </button>
+      </div>
+    </div>
+    <main class="print-stage" id="print-root" aria-live="polite">
+      <p class="print-muted" style="text-align: center; padding: 2rem">Loading itinerary…</p>
+    </main>
+    <script src="js/site-base.js"></script>
+    <script src="js/admin-store.js"></script>
+    <script src="js/admin-itinerary-print.js"></script>
+  </body>
+</html>
